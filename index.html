@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Risk Calculator</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Heart Disease Risk Calculator</h1>
+<!-------------------------------age-gender-page--------------------------------->
+    <div id="age-gender-page">
+      <div class="form-group">
+        <label for="age">Age:</label>
+        <input type="range" id="age" min="18" max="80" value="25" class="slider" required>
+        <span id="ageValue">25</span>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender:</label>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+    <button onclick="validateAgeGenderForm()">Next</button>
+    </div>
+<!--------------------------------cholesterol-page------------------------------->
+    <div id="cholesterol-page" style="display: none;">
+      <div class="form-group">
+        <label for="total-cholesterol">Total Cholesterol (mg/dL):</label>
+        <input type="number" id="total-cholesterol" min="100" max="400" required>
+      </div>
+
+      <div class="form-group">
+        <label for="hdl-cholesterol">HDL Cholesterol (mg/dL):</label>
+        <input type="number" id="hdl-cholesterol" min="20" max="100" required>
+      </div>
+
+      <button onclick="validateCholesterolForm()">Next</button>
+      <button onclick="showAgeGenderPage()">Previous</button>
+    </div>
+<!--------------------------smoking-page------------------------------------->
+    <div id="smoking-page" style="display: none;">
+      <div class="form-group">
+        <label for="smoking-status">Smoking Status:</label>
+        <select id="smoking-status" required>
+          <option value="">Select smoking status</option>
+          <option value="non-smoker">Non-smoker</option>
+          <option value="smoker">Smoker</option>
+        </select>
+      </div>
+
+      <button onclick="validateSmokingForm()">Next</button>
+      <button onclick="showCholesterolPage()">Previous</button>
+    </div>
+<!------------------------blood-pressure-page------------------------------->
+    <div id="blood-pressure-page" style="display: none;">
+      <div class="form-group">
+        <label for="systolic-bp">Systolic Blood Pressure (mmHg):</label>
+        <input type="number" id="systolic-bp" min="90" max="220" required>
+      </div>
+
+
+      <button onclick="validateBloodPressureForm()">Calculate Risk</button>
+      <button onclick="showSmokingPage()">Previous</button>
+    </div>
+<!---------------------------------result-page----------------------------->
+    <div id="result" style="display: none;">
+      <h2>Your Heart Disease Risk Score</h2>
+      <p id="risk-score"></p>
+      <button onclick="resetCalculator()">Restart</button>
+    </div>
+  </div>
+
+  <script src="myscripts.js"></script>
+</body>
+</html>
